@@ -16,9 +16,9 @@ public class Application {
     CommandLineRunner seed(CustomerRepository repository) {
         return args -> {
             if (repository.count() == 0) {
-                repository.save(new Customer("John", "Smith", "john.smith@example.com"));
+                repository.save(new Customer("ziad", "karoune", "ziadkaroune@gmail.com"));
                 repository.save(new Customer("Anna", "Nowak", "anna.nowak@example.com"));
-                repository.save(new Customer("Johnny", "Walker", "johnny.walker@example.com"));
+                repository.save(new Customer("aka", "Walker", "aka.walker@example.com"));
             }
         };
     }
