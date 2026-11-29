@@ -9,7 +9,7 @@ public class StatisticsController {
     public record Statistics(long totalCustomers, String contributorStudentId) {
     }
 
-    private static final String CONTRIBUTOR_STUDENT_ID = "79726";
+    private static final String CONTRIBUTOR_STUDENT_ID = "79757";
 
     private final CustomerService service;
 
