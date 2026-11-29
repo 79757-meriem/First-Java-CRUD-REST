@@ -193,7 +193,7 @@ Full output: [doc/test-output.txt](doc/test-output.txt)
 
 ## Pull Requests
 
-- Statistics endpoint added to this repository by my partner: https://github.com/USERNAME/First-Java-CRUD-REST/pull/1
+- Statistics endpoint added to this repository by my partner: https://github.com/79761-ziad/First-Java-CRUD-REST/pull/1
 
 ## Screenshots
 
