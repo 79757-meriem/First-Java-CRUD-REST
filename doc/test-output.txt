@@ -1,0 +1,71 @@
+==================================================
+Get all customers
+GET /api/customers
+Status: 200 (expected 200)
+[{"id":1,"firstName":"John","lastName":"Smith-Updated","email":"john.updated@example.com"},{"id":3,"firstName":"aka","lastName":"Walker","email":"aka.walker@example.com"},{"id":4,"firstName":"Maria","lastName":"Kowalska","email":"maria.kowalska@example.com"},{"id":5,"firstName":"Maria","lastName":"Kowalska","email":"maria.kowalska@example.com"},{"id":6,"firstName":"Maria","lastName":"Kowalska","email":"maria.kowalska@example.com"}]
+PASS
+==================================================
+Get customer by id
+GET /api/customers/1
+Status: 200 (expected 200)
+{"id":1,"firstName":"John","lastName":"Smith-Updated","email":"john.updated@example.com"}
+PASS
+==================================================
+Filter by name
+GET /api/customers?name=john
+Status: 200 (expected 200)
+[{"id":1,"firstName":"John","lastName":"Smith-Updated","email":"john.updated@example.com"}]
+PASS
+==================================================
+Create customer
+POST /api/customers
+Body: {"firstName":"Maria","lastName":"Kowalska","email":"maria.kowalska@example.com"}
+Status: 201 (expected 201)
+{"id":7,"firstName":"Maria","lastName":"Kowalska","email":"maria.kowalska@example.com"}
+PASS
+==================================================
+Update customer
+PUT /api/customers/1
+Body: {"firstName":"John","lastName":"Smith-Updated","email":"john.updated@example.com"}
+Status: 200 (expected 200)
+{"id":1,"firstName":"John","lastName":"Smith-Updated","email":"john.updated@example.com"}
+PASS
+==================================================
+Delete customer
+DELETE /api/customers/2
+Status: 404 (expected 204)
+{"timestamp":"2026-11-29T11:32:56.948+00:00","status":404,"error":"Not Found","message":"Customer with id 2 not found","path":"/api/customers/2"}
+FAIL
+==================================================
+Get deleted customer
+GET /api/customers/2
+Status: 404 (expected 404)
+{"timestamp":"2026-11-29T11:32:57.010+00:00","status":404,"error":"Not Found","message":"Customer with id 2 not found","path":"/api/customers/2"}
+PASS
+==================================================
+Not found
+GET /api/customers/999
+Status: 404 (expected 404)
+{"timestamp":"2026-11-29T11:32:57.073+00:00","status":404,"error":"Not Found","message":"Customer with id 999 not found","path":"/api/customers/999"}
+PASS
+==================================================
+Bad request
+POST /api/customers
+Body: {"firstName":"","lastName":"Test","email":"not-an-email"}
+Status: 400 (expected 400)
+{"status":400,"error":"Bad Request","fields":{"firstName":"First name is required","email":"Email must be valid"}}
+PASS
+==================================================
+Info
+GET /api/info
+Status: 200 (expected 200)
+{"studentId":"YOUR_STUDENT_ID","applicationName":"First-Java-CRUD-REST","version":"1.0.0"}
+PASS
+==================================================
+Statistics
+GET /api/customers/statistics
+Status: 200 (expected 200)
+{"totalCustomers":6,"contributorStudentId":"PARTNER_STUDENT_ID"}
+PASS
+==================================================
+Passed: 10  Failed: 1
